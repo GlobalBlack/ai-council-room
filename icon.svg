@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AI 협의방">
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#5b4bd6"/>
+  <path d="M150 118h212a56 56 0 0 1 56 56v104a56 56 0 0 1-56 56H228l-78 70v-70h0a56 56 0 0 1-56-56h0V174a56 56 0 0 1 56-56z" fill="#ffffff"/>
+  <circle cx="256" cy="210" r="31" fill="#5b4bd6"/>
+  <rect x="246" y="228" width="20" height="58" rx="10" fill="#5b4bd6"/>
+</svg>
