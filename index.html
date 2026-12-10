@@ -522,6 +522,9 @@
         var whoChips = document.getElementById("whoChips");
         var dashSum = document.getElementById("dashSum");
 
+        /* 다른 초대 링크의 열쇠로 주소 해시가 바뀌면 새 열쇠로 다시 엽니다. */
+        window.addEventListener("hashchange", function () { window.location.reload(); });
+
         /* ----- current speaker ----- */
         var params = new URLSearchParams(window.location.search);
         var paramName = params.get("name");
