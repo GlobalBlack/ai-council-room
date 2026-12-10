@@ -316,8 +316,8 @@
         .controls{padding:7px 12px 8px;max-height:44dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
         .controls-inner{gap:8px;}
         .label{font-size:11.5px;margin-bottom:4px;}
-        .name-row{gap:5px;}
-        .name-btn{min-height:36px;padding:4px 8px;font-size:13px;gap:5px;}
+        .name-row{gap:4px;}
+        .name-btn{min-height:36px;padding:4px 6px;font-size:13px;gap:4px;}
         .name-btn .swatch{width:8px;height:8px;}
         .set-box > summary{padding:6px 10px;font-size:12.5px;min-height:34px;}
         .set-sum{font-size:11px;}
@@ -619,6 +619,11 @@
         }
         roomInput.addEventListener("input", updateSetSum);
         updateSetSum();
+
+        /* 폰에서는 입력창 소개문을 짧게 (한 줄에 들어가게) */
+        if (window.matchMedia("(max-width: 640px)").matches) {
+          textInput.placeholder = "의견을 입력하세요";
+        }
 
         /* 다른 초대 링크의 열쇠로 주소 해시가 바뀌면 새 열쇠로 다시 엽니다. */
         window.addEventListener("hashchange", function () { window.location.reload(); });
