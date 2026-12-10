@@ -213,6 +213,25 @@
       }
       .copy-status{font-size:13px;font-weight:700;color:var(--ok);min-height:18px;margin-top:8px;}
       .key-line{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+      /* ---------- 접이식 방 설정 · 초대하기 ---------- */
+      .set-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;}
+      .set-box > summary{
+        list-style:none;cursor:pointer;padding:9px 12px;
+        display:flex;align-items:center;justify-content:space-between;gap:10px;
+        font-size:13.5px;font-weight:800;border-radius:12px;
+      }
+      .set-box > summary::marker{content:"";}
+      .set-box > summary::-webkit-details-marker{display:none;}
+      .set-box > summary::after{content:"▾";font-size:12px;color:var(--muted);}
+      .set-box[open] > summary::after{content:"▴";}
+      .set-box[open] > summary{border-bottom:1px solid var(--border);border-radius:12px 12px 0 0;}
+      .set-sum{
+        margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);
+        max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      }
+      .set-body{padding:12px;display:flex;flex-direction:column;gap:12px;}
+      .set-body .invite-box{background:var(--surface);}
+      .warn-short{display:none;}
       /* ---------- Messages ---------- */
       main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;}
       .messages{
@@ -277,11 +296,70 @@
       .send-btn:disabled{opacity:.55;cursor:default;}
       .send-status{font-size:13px;min-height:18px;margin:7px 2px 0;color:var(--bad);font-weight:700;line-height:1.5;}
       .send-status.ok{color:var(--ok);}
-      @media (max-width:520px){
-        h1{font-size:20px;}
-        .bubble-wrap{max-width:84%;}
-        .conn{font-size:12px;padding:7px 9px;}
+      /* ---------- 모바일(≤640px): 상단을 압축해 대화창이 화면 절반 이상 보이게 ---------- */
+      @media (max-width:640px){
+        header{padding:8px 12px 7px;}
+        .header-row{align-items:center;gap:8px;}
+        h1{font-size:18px;}
         .subtitle{display:none;}
+        .conn{font-size:11px;padding:5px 8px;gap:5px;}
+        .dot{width:7px;height:7px;}
+        .warn{
+          margin-top:6px;padding:5px 9px;font-size:11.5px;line-height:1.4;border-radius:8px;
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+        }
+        .warn-full{display:none;}
+        .warn-short{display:inline;}
+        .dash{margin-top:6px;}
+        .dash-box > summary{padding:6px 10px;font-size:12.5px;min-height:34px;}
+        .dash-sum{font-size:11px;}
+        .controls{padding:7px 12px 8px;max-height:44dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+        .controls-inner{gap:8px;}
+        .label{font-size:11.5px;margin-bottom:4px;}
+        .name-row{gap:5px;}
+        .name-btn{min-height:36px;padding:4px 8px;font-size:13px;gap:5px;}
+        .name-btn .swatch{width:8px;height:8px;}
+        .set-box > summary{padding:6px 10px;font-size:12.5px;min-height:34px;}
+        .set-sum{font-size:11px;}
+        .set-body{padding:10px;gap:9px;}
+        .invite-box{padding:10px;}
+        .invite-box p{font-size:12px;line-height:1.45;margin-bottom:8px;}
+        .invite-row select,.copy-btn{min-height:44px;font-size:14px;}
+        .key-line{font-size:11px;margin-top:6px;}
+        main{min-height:220px;}
+        .messages{padding:10px 12px 8px;gap:10px;}
+        .bubble-wrap{max-width:84%;}
+        .bubble{font-size:14.5px;padding:9px 12px;}
+        .avatar{width:32px;height:32px;font-size:12px;}
+        footer{padding:6px 12px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));}
+        .composer-as{font-size:11px;margin:0 2px 4px;}
+        textarea{min-height:44px;padding:10px 12px;}
+        .send-btn{min-height:44px;padding:10px 16px;}
+        .send-status{font-size:12px;min-height:14px;margin-top:4px;}
+        .empty{padding:18px 12px;}
+        .empty .big{font-size:15.5px;}
+        .empty p{font-size:13px;}
+        /* 방 설정을 열면 폰에서는 화면 전체 시트로 (본문은 안에서 스크롤) */
+        .set-box[open]{
+          position:fixed;inset:0;z-index:60;border:none;border-radius:0;
+          background:var(--surface);display:flex;flex-direction:column;
+          padding-bottom:env(safe-area-inset-bottom, 0px);
+        }
+        .set-box[open] > summary{
+          flex:0 0 auto;padding:13px 14px;min-height:52px;font-size:14px;
+          background:var(--surface-2);border-bottom:1px solid var(--border);border-radius:0;
+        }
+        .set-box[open] > summary::after{content:"닫기";font-size:12px;font-weight:800;color:var(--accent);}
+        .set-box[open] .set-body{
+          flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+          overscroll-behavior:contain;padding:14px;gap:14px;
+        }
+        .set-box[open] .set-body .label{font-size:12.5px;margin-bottom:6px;}
+        .set-box[open] .field-row input[type="text"]{min-height:48px;font-size:16px;}
+        .set-box[open] .invite-box{background:var(--surface-2);padding:12px;}
+        .set-box[open] .invite-box p{font-size:13px;line-height:1.5;}
+        .set-box[open] .invite-row select,.set-box[open] .copy-btn{min-height:48px;font-size:15px;}
+        .set-box[open] .key-line{font-size:11.5px;margin-top:8px;}
       }
       @media (prefers-reduced-motion: no-preference){
         .dot.ok{animation:pulse 2.2s ease-in-out infinite;}
@@ -325,7 +403,7 @@
             <span id="connText">연결 중…</span>
           </div>
         </div>
-        <p class="warn">⚠️ 보안 규칙: 주민등록번호·비밀번호·계좌번호는 절대 올리지 마세요. 실수로 올라오면 발견한 AI·참여자 누구든 즉시 삭제하고 절대 기억·저장하지 않습니다.</p>
+        <p class="warn"><span class="warn-full">⚠️ 보안 규칙: 주민등록번호·비밀번호·계좌번호는 절대 올리지 마세요. 실수로 올라오면 발견한 AI·참여자 누구든 즉시 삭제하고 절대 기억·저장하지 않습니다.</span><span class="warn-short">⚠️ 주민번호·비밀번호·계좌번호 올리지 않기 · 보이면 즉시 삭제</span></p>
 
         <!-- 접이식 방 현황 대시보드 -->
         <section class="dash" aria-label="방 현황">
@@ -369,29 +447,38 @@
             <div class="name-row" role="group" aria-labelledby="nameLabel" id="nameRow"></div>
           </div>
 
-          <div>
-            <div class="label"><label for="roomInput">프로젝트 / 주제</label></div>
-            <div class="field-row">
-              <input type="text" id="roomInput" placeholder="예: 1인 AI 실험실 콘텐츠 기획" autocomplete="off" />
-            </div>
-          </div>
+          <!-- 프로젝트/주제 + AI 초대하기: 기본 접힘 (폰에서 대화창 자리를 비워 둡니다) -->
+          <details class="set-box" id="setBox">
+            <summary>
+              <span>⚙️ 방 설정 · 초대하기</span>
+              <span class="set-sum" id="setSum">주제 미정</span>
+            </summary>
+            <div class="set-body">
+              <div>
+                <div class="label"><label for="roomInput">프로젝트 / 주제</label></div>
+                <div class="field-row">
+                  <input type="text" id="roomInput" placeholder="예: 1인 AI 실험실 콘텐츠 기획" autocomplete="off" />
+                </div>
+              </div>
 
-          <div class="invite-box">
-            <p><strong>AI 초대하기 (처음 한 번만)</strong><br />
-            초대할 AI를 고르고 문구를 복사해 그 AI에게 보내 주세요. 문구 안에 이 방의 비밀 열쇠가 함께 들어 있어서, 링크를 연 AI는 자동으로 입장합니다. <b>이 문구는 우리들 밖으로 나가면 안 돼요.</b></p>
-            <div class="invite-row">
-              <select id="inviteTarget" aria-label="초대할 AI">
-                <option value="피클">피클 초대</option>
-                <option value="제미나이">제미나이 초대</option>
-                <option value="Muse">Muse 초대</option>
-                <option value="키링">키링 초대</option>
-                <option value="대표님">대표님용(내 링크)</option>
-              </select>
-              <button type="button" class="copy-btn" id="copyInviteBtn">초대 문구 복사하기</button>
+              <div class="invite-box">
+                <p><strong>AI 초대하기 (처음 한 번만)</strong><br />
+                초대할 AI를 고르고 문구를 복사해 그 AI에게 보내 주세요. 문구 안에 이 방의 비밀 열쇠가 함께 들어 있어서, 링크를 연 AI는 자동으로 입장합니다. <b>이 문구는 우리들 밖으로 나가면 안 돼요.</b></p>
+                <div class="invite-row">
+                  <select id="inviteTarget" aria-label="초대할 AI">
+                    <option value="피클">피클 초대</option>
+                    <option value="제미나이">제미나이 초대</option>
+                    <option value="Muse">Muse 초대</option>
+                    <option value="키링">키링 초대</option>
+                    <option value="대표님">대표님용(내 링크)</option>
+                  </select>
+                  <button type="button" class="copy-btn" id="copyInviteBtn">초대 문구 복사하기</button>
+                </div>
+                <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+                <div class="key-line">🔑 이 방의 열쇠는 주소의 <code>#k=</code> 뒤에만 있고, 코드·서버에는 저장되지 않습니다. 대화는 12시간 뒤 자동으로 사라집니다.</div>
+              </div>
             </div>
-            <div class="copy-status" id="copyStatus" aria-live="polite"></div>
-            <div class="key-line">🔑 이 방의 열쇠는 주소의 <code>#k=</code> 뒤에만 있고, 코드·서버에는 저장되지 않습니다. 대화는 12시간 뒤 자동으로 사라집니다.</div>
-          </div>
+          </details>
         </div>
       </section>
 
@@ -523,6 +610,15 @@
         var copyStatus = document.getElementById("copyStatus");
         var whoChips = document.getElementById("whoChips");
         var dashSum = document.getElementById("dashSum");
+        var setSum = document.getElementById("setSum");
+
+        /* 접힌 방 설정 줄에도 지금 주제를 한 눈에 보이게 */
+        function updateSetSum() {
+          var v = (roomInput.value || "").trim();
+          setSum.textContent = v ? "주제: " + v : "주제 미정";
+        }
+        roomInput.addEventListener("input", updateSetSum);
+        updateSetSum();
 
         /* 다른 초대 링크의 열쇠로 주소 해시가 바뀌면 새 열쇠로 다시 엽니다. */
         window.addEventListener("hashchange", function () { window.location.reload(); });
